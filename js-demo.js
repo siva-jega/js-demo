@@ -1,58 +1,34 @@
-var content = [];
-const datacount = 7;
+const rows = Array.from({ length: 7 }, (_, i) => ({ id: i + 1, title: "Title " + (i + 1) }));
+const body = document.getElementById("canvas");
 
-//Seed Data
-for (let i = 1; i <= datacount; i++) {
-    content.push({ slno: i, title: `Title ${i}` })
+function move(index, delta) {
+    const next = index + delta;
+    if (next < 0 || next >= rows.length) return;
+    [rows[index], rows[next]] = [rows[next], rows[index]];
+    render();
+    const buttons = body.rows[next].querySelectorAll("button");
+    const preferred = buttons[delta < 0 ? 0 : 1];
+    (preferred.disabled ? body.rows[next].querySelector("button:enabled") : preferred).focus();
+    document.getElementById("status").textContent =
+        rows[next].title + " moved to position " + (next + 1) + " of " + rows.length + ".";
 }
 
-//Function to swap current to previous
-function up(idx) {
-    let temp = content[idx - 1];
-    content[idx - 1] = content[idx];
-    content[idx] = temp;
-    renderContent()
-}
-
-//Function to swap current to next
-function down(idx) {
-    let temp = content[idx + 1];
-    content[idx + 1] = content[idx];
-    content[idx] = temp;
-    renderContent()
-}
-
-//render content
-function renderContent() {
-    // Title template
-    var html = [`<div class="row row-header">
-        <div class="Cell">Sl No</div>
-        <div class="Cell">Title</div>
-        <div class="Cell">Action</div>
-        </div>`];
-    var arrlen = content.length;
-    content.forEach((elem, idx) => {
-        let updisable = "";
-        let downdisable = "";
-        if (idx === 0) {
-            updisable = "disabled"
+function render() {
+    body.replaceChildren();
+    rows.forEach((item, index) => {
+        const row = body.insertRow();
+        row.insertCell().textContent = item.id;
+        row.insertCell().textContent = item.title;
+        const controls = row.insertCell();
+        for (const [label, delta] of [["Up", -1], ["Down", 1]]) {
+            const button = document.createElement("button");
+            button.textContent = label;
+            button.setAttribute("aria-label", "Move " + item.title + " " + label.toLowerCase());
+            button.disabled = index + delta < 0 || index + delta >= rows.length;
+            button.addEventListener("click", () => move(index, delta));
+            controls.append(button);
         }
-        if (idx === arrlen - 1) {
-            downdisable = "disabled"
-        }
-        //Template for each row
-        let line = `<div class="row">
-            <div class="Cell">${elem.slno}</div>
-            <div class="Cell"> ${elem.title}</div>
-            <div class="Cell">
-                    <button class="up" onclick="up(${idx});" ${updisable}>Up</button>
-                    <button class="down" onclick="down(${idx});" ${downdisable}>Down</button>
-            </div>
-        </div>`;
-        console.log(line);
-        console.log("row added");
-        html.push(line);
     });
-    var canvas = document.getElementById('canvas');
-    canvas.innerHTML = html.join(''); //Array to html and write into canvas
 }
+
+render();

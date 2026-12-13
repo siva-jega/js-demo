@@ -1,20 +1,27 @@
 body {
-    width: 768px;
-    margin: 10px auto;
-    font-family: Georgia, 'Times New Roman', Times, serif;
-    font-size:1.25em
+    margin: 2rem auto;
+    max-width: 38rem;
+    padding: 0 1rem;
+    font: 1rem/1.5 system-ui, sans-serif;
+    color: #1e2d43;
 }
 
-.row-header>.Cell {
-    background-color: lightgray;
-    font-weight: bold;
+h1 { margin-bottom: .25rem; }
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; margin-bottom: 1rem; }
+thead { background: #eef2f7; }
+th, td { padding: .6rem .25rem; text-align: center; border-bottom: 1px solid #d6dfe9; }
+
+button {
+    padding: .45rem .55rem;
+    font: inherit;
+    background: #234c77;
+    color: white;
+    border: 0;
+    border-radius: .35rem;
+    cursor: pointer;
 }
 
-.Cell {
-    display:table-cell;
-    width: 100px;
-    text-align: center;
-    border: 1px solid gray;
-    border-collapse: collapse;
-    padding: 2px 5px;
-}
+button + button { margin-left: .3rem; }
+button:disabled { background: #e4e9ef; color: #536275; cursor: default; }
+button:focus-visible { outline: 3px solid #bd5a11; outline-offset: 2px; }

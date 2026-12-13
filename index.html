@@ -1,24 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JavaScript</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reorder rows</title>
     <link rel="stylesheet" href="js-demo.css">
-    <script src="js-demo.js"></script>
-    <script>
-        window.addEventListener('DOMContentLoaded', function () {
-            renderContent();
-        });
-    </script>
+    <script src="js-demo.js" defer></script>
 </head>
-
 <body>
-    <div id="canvas">
-        <!-- Dynamic Content Placeholder -->
-    </div>
+    <main>
+        <h1>Reorder rows</h1>
+        <table>
+            <caption>Move each item up or down by one position.</caption>
+            <thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Move</th></tr></thead>
+            <tbody id="canvas"></tbody>
+        </table>
+        <p role="status" id="status"></p>
+    </main>
 </body>
-
 </html>
